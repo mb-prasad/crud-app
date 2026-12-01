@@ -50,3 +50,19 @@ describe('App login route', () => {
     expect(screen.getByLabelText('Password')).toBeInTheDocument()
   })
 })
+
+describe('App counter route', () => {
+  it('navigates to Counter when the Counter link is clicked', async () => {
+    const user = userEvent.setup()
+    const { container } = renderAt('/')
+    const link = screen.getByRole('link', { name: 'Counter' })
+    expect(link).toHaveAttribute('href', '/counter')
+    await user.click(link)
+    const button = screen.getByRole('button')
+    expect(container.querySelector('main').textContent).toMatch(/\b0\b/)
+    await user.click(button)
+    expect(container.querySelector('main').textContent).toMatch(/\b1\b/)
+    await user.click(button)
+    expect(container.querySelector('main').textContent).toMatch(/\b2\b/)
+  })
+})
